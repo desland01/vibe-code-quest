@@ -9,7 +9,23 @@ const eslintConfig = [
   },
   {
     rules: {
-      '@typescript-eslint/no-unused-vars': ['warn', { ignoreRestSiblings: true, argsIgnorePattern: '^_', varsIgnorePattern: '^_' }]
+      '@typescript-eslint/no-unused-vars': ['warn', { ignoreRestSiblings: true, argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+      'no-restricted-imports': ['error', {
+        paths: [{
+          name: 'ai',
+          message: "Import from '@/server/ai' instead of calling the AI SDK directly so budget, fallback, and drill seams are enforced.",
+        }],
+        patterns: [{
+          group: ['@ai-sdk/*'],
+          message: "Import from '@/server/ai' instead of calling provider SDKs directly so budget, fallback, and drill seams are enforced.",
+        }],
+      }],
+    }
+  },
+  {
+    files: ['src/server/ai.ts'],
+    rules: {
+      'no-restricted-imports': 'off',
     }
   }
 ];
